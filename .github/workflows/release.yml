@@ -1,0 +1,46 @@
+name: release
+
+# Builds the release files in CI, records signed build provenance for them, and attaches them
+# to the release. Runs when a release is published; run it by hand with a tag to rebuild one.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to rebuild, e.g. v1.0.0"
+        required: true
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # attach the files to the release
+      id-token: write       # sign the provenance with the workflow's OIDC identity
+      attestations: write   # store the attestation
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.TAG }}
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install build && python -m build
+      - name: Check the version matches the tag, and the wheel installs and runs
+        run: |
+          ls dist/*-"${TAG#v}"-py3-none-any.whl dist/*-"${TAG#v}".tar.gz
+          python -m venv /tmp/clean
+          /tmp/clean/bin/pip install dist/*.whl
+          cd /tmp && /tmp/clean/bin/subsnipe --version
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/* --clobber --repo "$GITHUB_REPOSITORY"
