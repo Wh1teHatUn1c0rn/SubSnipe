@@ -147,7 +147,16 @@ def test_wildcard_with_rotating_ips_keeps_real_hosts_by_page():
     assert [r["name"] for r in recs] == ["app.wild.test", "real.wild.test"]
 
 
-def test_fingerprint_file_is_well_formed():
-    for fp in FPS:
+def test_curated_fingerprint_file_is_well_formed():
+    with open(subsnipe.FINGERPRINTS, encoding="utf-8") as fh:
+        curated = json.load(fh)
+    for fp in curated:
         assert fp["service"] and fp["cname"] and fp["status"] in ("vulnerable", "edge case")
         assert fp["fingerprint"] or fp["nxdomain"], fp["service"]
+
+
+def test_every_loaded_fingerprint_can_match_something():
+    for fp in FPS:
+        assert fp["status"] in ("vulnerable", "edge case"), fp["service"]
+        assert fp["cname"] or fp["ips"] or fp["name_token"], fp["service"]
+        assert fp["nxdomain"] or fp["compiled"] or fp["http_status"], fp["service"]

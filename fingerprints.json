@@ -1,5 +1,5 @@
 [
-  {"service": "AWS S3", "cname": ["s3.amazonaws.com", "s3-website", ".s3.", "s3-external-1.amazonaws.com"], "fingerprint": ["NoSuchBucket", "The specified bucket does not exist"], "nxdomain": false, "status": "vulnerable"},
+  {"service": "AWS S3", "cname": ["re:(^|\\.)s3([.-][a-z0-9-]+)*\\.amazonaws\\.com$"], "fingerprint": ["NoSuchBucket", "The specified bucket does not exist"], "nxdomain": false, "status": "vulnerable"},
   {"service": "AWS Elastic Beanstalk", "cname": ["elasticbeanstalk.com"], "fingerprint": [], "nxdomain": true, "status": "vulnerable"},
   {"service": "Microsoft Azure", "cname": ["cloudapp.net", "cloudapp.azure.com", "azurewebsites.net", "blob.core.windows.net", "azure-api.net", "azurehdinsight.net", "azureedge.net", "azurecontainer.io", "database.windows.net", "azuredatalakestore.net", "search.windows.net", "azurecr.io", "redis.cache.windows.net", "servicebus.windows.net", "visualstudio.com", "trafficmanager.net"], "fingerprint": [], "nxdomain": true, "status": "vulnerable"},
   {"service": "GitHub Pages", "cname": ["github.io"], "fingerprint": ["There isn't a GitHub Pages site here."], "nxdomain": false, "status": "vulnerable"},
@@ -12,7 +12,7 @@
   {"service": "Agile CRM", "cname": ["agilecrm.com"], "fingerprint": ["Sorry, this page is no longer available."], "nxdomain": false, "status": "vulnerable"},
   {"service": "Campaign Monitor", "cname": ["createsend.com"], "fingerprint": ["Trying to access your account?"], "nxdomain": false, "status": "vulnerable"},
   {"service": "WordPress.com", "cname": ["wordpress.com"], "fingerprint": ["Do you want to register"], "nxdomain": false, "status": "vulnerable"},
-  {"service": "ngrok", "cname": ["ngrok.io", "ngrok-free.app"], "fingerprint": ["Tunnel ", "not found", "ERR_NGROK_3200"], "fingerprint_all": true, "nxdomain": false, "status": "vulnerable"},
+  {"service": "ngrok", "cname": ["ngrok.io", "ngrok-free.app"], "fingerprint": ["ERR_NGROK_3200"], "nxdomain": false, "status": "vulnerable"},
   {"service": "JetBrains YouTrack", "cname": ["myjetbrains.com"], "fingerprint": ["is not a registered InCloud YouTrack"], "nxdomain": false, "status": "vulnerable"},
   {"service": "LaunchRock", "cname": ["launchrock.com"], "fingerprint": ["It looks like you may have taken a wrong turn somewhere"], "nxdomain": false, "status": "vulnerable"},
   {"service": "Uberflip", "cname": ["read.uberflip.com"], "fingerprint": ["The URL you've accessed does not provide a hub."], "nxdomain": false, "status": "vulnerable"},

@@ -1,0 +1,688 @@
+{
+ "source": "https://github.com/EdOverflow/can-i-take-over-xyz",
+ "license": "CC BY 4.0, (c) EdOverflow and the can-i-take-over-xyz contributors",
+ "fetched": "2026-12-01",
+ "fingerprints": [
+  {
+   "service": "AWS/Elastic Beanstalk",
+   "status": "vulnerable",
+   "cname": [
+    "elasticbeanstalk.com"
+   ],
+   "ips": [],
+   "nxdomain": true,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": null,
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #194](https://github.com/EdOverflow/can-i-take-over-xyz/issues/194)"
+  },
+  {
+   "service": "AWS/S3",
+   "status": "vulnerable",
+   "cname": [
+    "s3.amazonaws.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ specified\\ bucket\\ does\\ not\\ exist",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #36](https://github.com/EdOverflow/can-i-take-over-xyz/issues/36)"
+  },
+  {
+   "service": "Agile CRM",
+   "status": "vulnerable",
+   "cname": [
+    "agilecrm.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Sorry,\\ this\\ page\\ is\\ no\\ longer\\ available\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #145](https://github.com/EdOverflow/can-i-take-over-xyz/issues/145)"
+  },
+  {
+   "service": "Airee.ru",
+   "status": "vulnerable",
+   "cname": [
+    "airee.ru"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Ошибка\\ 402\\.\\ Сервис\\ Айри\\.рф\\ не\\ оплачен",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #104](https://github.com/EdOverflow/can-i-take-over-xyz/issues/104)"
+  },
+  {
+   "service": "Anima",
+   "status": "vulnerable",
+   "cname": [
+    "animaapp.io"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ page\\ you\\ were\\ looking\\ for\\ does\\ not\\ exist\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #126](https://github.com/EdOverflow/can-i-take-over-xyz/issues/126)"
+  },
+  {
+   "service": "Bitbucket",
+   "status": "vulnerable",
+   "cname": [
+    "bitbucket.io"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Repository\\ not\\ found",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #97](https://github.com/EdOverflow/can-i-take-over-xyz/issues/97)"
+  },
+  {
+   "service": "Campaign Monitor",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Trying\\ to\\ access\\ your\\ account\\?",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #275](https://github.com/EdOverflow/can-i-take-over-xyz/issues/275)",
+   "name_token": "campaign"
+  },
+  {
+   "service": "Canny",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Company\\ Not\\ Found|There\\ is\\ no\\ such\\ company\\.\\ Did\\ you\\ enter\\ the\\ right\\ URL\\?",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #114](https://github.com/EdOverflow/can-i-take-over-xyz/issues/114)",
+   "name_token": "canny"
+  },
+  {
+   "service": "Cargo Collective",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "404\\ Not\\ Found",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #152](https://github.com/EdOverflow/can-i-take-over-xyz/issues/152)",
+   "name_token": "cargo"
+  },
+  {
+   "service": "Digital Ocean",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Domain\\ uses\\ DO\\ name\\ servers\\ with\\ no\\ records\\ in\\ DO\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "",
+   "name_token": "digital"
+  },
+  {
+   "service": "Discourse",
+   "status": "vulnerable",
+   "cname": [
+    "trydiscourse.com"
+   ],
+   "ips": [],
+   "nxdomain": true,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": null,
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #49](https://github.com/EdOverflow/can-i-take-over-xyz/issues/49)"
+  },
+  {
+   "service": "Frontify",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "404\\ \\-\\ Page\\ Not\\ Found|Oops(?:…|\\.\\.\\.)\\ looks\\ like\\ you\\ got\\ lost",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #170](https://github.com/EdOverflow/can-i-take-over-xyz/issues/170)",
+   "name_token": "frontify"
+  },
+  {
+   "service": "Gemfury",
+   "status": "vulnerable",
+   "cname": [
+    "furyns.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "404:\\ This\\ page\\ could\\ not\\ be\\ found\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #154](https://github.com/EdOverflow/can-i-take-over-xyz/issues/154)"
+  },
+  {
+   "service": "Getresponse",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "With\\ GetResponse\\ Landing\\ Pages,\\ lead\\ generation\\ has\\ never\\ been\\ easier",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #235](https://github.com/EdOverflow/can-i-take-over-xyz/issues/235)",
+   "name_token": "getresponse"
+  },
+  {
+   "service": "Ghost",
+   "status": "vulnerable",
+   "cname": [
+    "ghost.io"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Site unavailable\\.|Failed to resolve DNS path for this host",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #89](https://github.com/EdOverflow/can-i-take-over-xyz/issues/89)"
+  },
+  {
+   "service": "Github",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "There\\ isn't\\ a\\ GitHub\\ Pages\\ site\\ here\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #37](https://github.com/EdOverflow/can-i-take-over-xyz/issues/37) [Issue #68](https://github.com/EdOverflow/can-i-take-over-xyz/issues/68)",
+   "name_token": "github"
+  },
+  {
+   "service": "HatenaBlog",
+   "status": "vulnerable",
+   "cname": [
+    "hatenablog.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "404\\ Blog\\ is\\ not\\ found",
+   "source": "can-i-take-over-xyz",
+   "discussion": ""
+  },
+  {
+   "service": "Help Juice",
+   "status": "vulnerable",
+   "cname": [
+    "helpjuice.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "We\\ could\\ not\\ find\\ what\\ you're\\ looking\\ for\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": ""
+  },
+  {
+   "service": "Help Scout",
+   "status": "vulnerable",
+   "cname": [
+    "helpscoutdocs.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "No\\ settings\\ were\\ found\\ for\\ this\\ company:",
+   "source": "can-i-take-over-xyz",
+   "discussion": ""
+  },
+  {
+   "service": "Helprace",
+   "status": "vulnerable",
+   "cname": [
+    "helprace.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": 301,
+   "fingerprint": [],
+   "regex": null,
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #115](https://github.com/EdOverflow/can-i-take-over-xyz/issues/115)"
+  },
+  {
+   "service": "Heroku",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "No\\ such\\ app",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #38](https://github.com/EdOverflow/can-i-take-over-xyz/issues/38)",
+   "name_token": "heroku"
+  },
+  {
+   "service": "Intercom",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Uh\\ oh\\.\\ That\\ page\\ doesn't\\ exist\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #69](https://github.com/EdOverflow/can-i-take-over-xyz/issues/69)",
+   "name_token": "intercom"
+  },
+  {
+   "service": "JetBrains",
+   "status": "vulnerable",
+   "cname": [
+    "youtrack.cloud"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "is\\ not\\ a\\ registered\\ InCloud\\ YouTrack",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[PR #107](https://github.com/EdOverflow/can-i-take-over-xyz/pull/107)"
+  },
+  {
+   "service": "Landingi",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "It\\ looks\\ like\\ you['’]re\\ lost\\.\\.\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #117](https://github.com/EdOverflow/can-i-take-over-xyz/issues/117)",
+   "name_token": "landingi"
+  },
+  {
+   "service": "LaunchRock",
+   "status": "vulnerable",
+   "cname": [
+    "launchrock.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": 500,
+   "fingerprint": [],
+   "regex": null,
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #74](https://github.com/EdOverflow/can-i-take-over-xyz/issues/74)"
+  },
+  {
+   "service": "Mashery",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Unrecognized\\ domain",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #14](https://github.com/EdOverflow/can-i-take-over-xyz/issues/14)",
+   "name_token": "mashery"
+  },
+  {
+   "service": "Microsoft Azure",
+   "status": "vulnerable",
+   "cname": [
+    "cloudapp.net",
+    "cloudapp.azure.com",
+    "azurewebsites.net",
+    "blob.core.windows.net",
+    "cloudapp.azure.com",
+    "azure-api.net",
+    "azurehdinsight.net",
+    "azureedge.net",
+    "azurecontainer.io",
+    "database.windows.net",
+    "azuredatalakestore.net",
+    "search.windows.net",
+    "azurecr.io",
+    "redis.cache.windows.net",
+    "azurehdinsight.net",
+    "servicebus.windows.net",
+    "visualstudio.com"
+   ],
+   "ips": [],
+   "nxdomain": true,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": null,
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #35](https://github.com/EdOverflow/can-i-take-over-xyz/issues/35)"
+  },
+  {
+   "service": "Netlify",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Not\\ Found\\ \\-\\ Request\\ ID:",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #40](https://github.com/EdOverflow/can-i-take-over-xyz/issues/40)",
+   "name_token": "netlify"
+  },
+  {
+   "service": "Ngrok",
+   "status": "vulnerable",
+   "cname": [
+    "ngrok.io"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Tunnel .*.ngrok.io not found",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #92](https://github.com/EdOverflow/can-i-take-over-xyz/issues/92)"
+  },
+  {
+   "service": "Pantheon",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "404\\ error\\ unknown\\ site!",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #24](https://github.com/EdOverflow/can-i-take-over-xyz/issues/24)",
+   "name_token": "pantheon"
+  },
+  {
+   "service": "Pingdom",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Sorry,\\ couldn't\\ find\\ the\\ status\\ page",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #144](https://github.com/EdOverflow/can-i-take-over-xyz/issues/144)",
+   "name_token": "pingdom"
+  },
+  {
+   "service": "Readme.io",
+   "status": "vulnerable",
+   "cname": [
+    "readme.io"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ creators\\ of\\ this\\ project\\ are\\ still\\ working\\ on\\ making\\ everything\\ perfect!",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #41](https://github.com/EdOverflow/can-i-take-over-xyz/issues/41)"
+  },
+  {
+   "service": "Readthedocs",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ link\\ you\\ have\\ followed\\ or\\ the\\ URL\\ that\\ you\\ entered\\ does\\ not\\ exist\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #160](https://github.com/EdOverflow/can-i-take-over-xyz/issues/160)",
+   "name_token": "readthedocs"
+  },
+  {
+   "service": "Shopify",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Sorry,\\ this\\ shop\\ is\\ currently\\ unavailable\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #32](https://github.com/EdOverflow/can-i-take-over-xyz/issues/32) [Issue #46](https://github.com/EdOverflow/can-i-take-over-xyz/issues/46)",
+   "name_token": "shopify"
+  },
+  {
+   "service": "Short.io",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Link\\ does\\ not\\ exist",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #260](https://github.com/EdOverflow/can-i-take-over-xyz/issues/260)",
+   "name_token": "short"
+  },
+  {
+   "service": "SmartJobBoard",
+   "status": "vulnerable",
+   "cname": [],
+   "ips": [
+    "52.16.160.97"
+   ],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "This\\ job\\ board\\ website\\ is\\ either\\ expired\\ or\\ its\\ domain\\ name\\ is\\ invalid\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #139](https://github.com/EdOverflow/can-i-take-over-xyz/issues/139)"
+  },
+  {
+   "service": "Smartling",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Domain\\ is\\ not\\ configured",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #67](https://github.com/EdOverflow/can-i-take-over-xyz/issues/67)",
+   "name_token": "smartling"
+  },
+  {
+   "service": "Strikingly",
+   "status": "vulnerable",
+   "cname": [
+    "s.strikinglydns.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "PAGE\\ NOT\\ FOUND\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #58](https://github.com/EdOverflow/can-i-take-over-xyz/issues/58)"
+  },
+  {
+   "service": "Surge.sh",
+   "status": "vulnerable",
+   "cname": [
+    "na-west1.surge.sh"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "project\\ not\\ found",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #198](https://github.com/EdOverflow/can-i-take-over-xyz/issues/198)"
+  },
+  {
+   "service": "SurveySparrow",
+   "status": "vulnerable",
+   "cname": [
+    "surveysparrow.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Account\\ not\\ found\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #281](https://github.com/EdOverflow/can-i-take-over-xyz/issues/281)"
+  },
+  {
+   "service": "Tilda",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Please\\ renew\\ your\\ subscription",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #155](https://github.com/EdOverflow/can-i-take-over-xyz/issues/155) [PR #20](https://github.com/EdOverflow/can-i-take-over-xyz/pull/20)",
+   "name_token": "tilda"
+  },
+  {
+   "service": "Tumblr",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Whatever\\ you\\ were\\ looking\\ for\\ doesn't\\ currently\\ exist\\ at\\ this\\ address",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #240](https://github.com/EdOverflow/can-i-take-over-xyz/issues/240)",
+   "name_token": "tumblr"
+  },
+  {
+   "service": "Uberflip",
+   "status": "vulnerable",
+   "cname": [
+    "read.uberflip.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ URL\\ you've\\ accessed\\ does\\ not\\ provide\\ a\\ hub\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #150](https://github.com/EdOverflow/can-i-take-over-xyz/issues/150)"
+  },
+  {
+   "service": "Uptimerobot",
+   "status": "vulnerable",
+   "cname": [
+    "stats.uptimerobot.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "page\\ not\\ found",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #45](https://github.com/EdOverflow/can-i-take-over-xyz/issues/45)"
+  },
+  {
+   "service": "Vercel",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "DEPLOYMENT_NOT_FOUND\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #183](https://github.com/EdOverflow/can-i-take-over-xyz/issues/183)",
+   "name_token": "vercel"
+  },
+  {
+   "service": "Webflow",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "The\\ page\\ you\\ are\\ looking\\ for\\ doesn't\\ exist\\ or\\ has\\ been\\ moved\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #44](https://github.com/EdOverflow/can-i-take-over-xyz/issues/44)",
+   "name_token": "webflow"
+  },
+  {
+   "service": "Wix",
+   "status": "edge case",
+   "cname": [],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Looks\\ Like\\ This\\ Domain\\ Isn't\\ Connected\\ To\\ A\\ Website\\ Yet!",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #231](https://github.com/EdOverflow/can-i-take-over-xyz/issues/231)",
+   "name_token": "wix"
+  },
+  {
+   "service": "Wordpress",
+   "status": "vulnerable",
+   "cname": [
+    "wordpress.com"
+   ],
+   "ips": [],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Do you want to register .*.wordpress.com?",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[PR #176](https://github.com/EdOverflow/can-i-take-over-xyz/pull/176)"
+  },
+  {
+   "service": "Worksites",
+   "status": "vulnerable",
+   "cname": [
+    "worksites.net"
+   ],
+   "ips": [
+    "69.164.223.206"
+   ],
+   "nxdomain": false,
+   "http_status": null,
+   "fingerprint": [],
+   "regex": "Hello!\\ Sorry,\\ but\\ the\\ website\\ you['’]re\\ looking\\ for\\ doesn['’]t\\ exist\\.",
+   "source": "can-i-take-over-xyz",
+   "discussion": "[Issue #142](https://github.com/EdOverflow/can-i-take-over-xyz/issues/142)"
+  }
+ ]
+}
