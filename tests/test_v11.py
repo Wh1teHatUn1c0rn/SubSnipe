@@ -209,7 +209,7 @@ DOH = {
 def doh(url, headers=None, timeout=10):
     name = url.split("name=")[1].split("&")[0]
     rtype = url.split("type=")[1]
-    if name.endswith("example.com") and name != "example.com" and rtype in ("A", "AAAA", "SOA"):
+    if name.endswith(".example.com") and rtype in ("A", "AAAA", "SOA"):
         return json.dumps({"Status": 2})                                     # every subdomain fails to resolve
     status, answers = DOH.get((name, rtype), (3, []))
     return json.dumps({"Status": status, "Answer": [{"type": t, "data": d} for t, d in answers]})
@@ -245,7 +245,9 @@ def test_working_delegation_is_not_flagged(authority):
 
 def test_nameserver_domain_that_does_not_exist(authority):
     r = run(["old.example.com"], authority.port)["old.example.com"]
-    assert r["finding"]["status"] == "vulnerable" and "ns1.expired-dns-host.com" in r["finding"]["evidence"]
+    assert r["finding"]["status"] == "vulnerable"
+    assert r["finding"]["evidence"].startswith(
+        "old.example.com is delegated to ns1.expired-dns-host.com, whose domain does not exist")
 
 
 def test_servfail_without_delegation_is_not_flagged(authority):
