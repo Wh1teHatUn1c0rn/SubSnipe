@@ -62,7 +62,7 @@ pip install pytest
 pytest
 ```
 
-The suite runs offline against a fake DNS-over-HTTPS world and fake pages. It covers CNAME chains, NXDOMAIN detection, the S3, Azure and GitHub Pages fingerprints, live services that must not be flagged, CT parsing, and wildcard filtering with rotating addresses. GitHub Actions runs it on Python 3.9 to 3.13.
+The suite runs offline against a fake DNS-over-HTTPS world and fake pages. It covers CNAME chains, NXDOMAIN detection, the S3, Azure and GitHub Pages fingerprints, live services that must not be flagged, CT parsing, and wildcard filtering with rotating addresses. GitHub Actions runs it on Python 3.10 to 3.14.
 
 ## License
 
