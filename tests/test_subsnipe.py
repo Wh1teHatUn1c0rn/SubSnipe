@@ -1,3 +1,4 @@
+import itertools
 import json
 import os
 import sys
@@ -113,13 +114,18 @@ def test_guesses_that_do_not_exist_are_dropped():
     assert [r["name"] for r in recs] == ["www.example.com"]
 
 
+_rotation = itertools.count()
+
+
 def rotating_wildcard_fetch(url, headers=None, timeout=10):
-    """Wildcard DNS behind a load balancer: each answer is a different pair of four addresses."""
+    """Wildcard DNS behind a load balancer: each answer is the next pair of four addresses, in turn,
+    so any three answers in a row cover the whole pool. (Picking the pair from the name made the
+    tests flaky: three random probe names could all land on the same pair.)"""
     name = url.split("name=")[1].split("&")[0]
     if name == "real.wild.test":
         return json.dumps({"Status": 0, "Answer": [{"type": 1, "data": "198.51.100.7"}]})
     pool = ["203.0.113.1", "203.0.113.2", "203.0.113.3", "203.0.113.4"]
-    i = sum(map(ord, name)) % 4
+    i = next(_rotation) % 4
     return json.dumps({"Status": 0, "Answer": [{"type": 1, "data": pool[i]}, {"type": 1, "data": pool[(i + 1) % 4]}]})
 
 
