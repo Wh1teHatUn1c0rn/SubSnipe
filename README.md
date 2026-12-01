@@ -1,9 +1,27 @@
 # SubSnipe
 
+[![test](https://github.com/Wh1teHatUn1c0rn/SubSnipe/actions/workflows/test.yml/badge.svg)](https://github.com/Wh1teHatUn1c0rn/SubSnipe/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/Wh1teHatUn1c0rn/SubSnipe)](https://github.com/Wh1teHatUn1c0rn/SubSnipe/releases/latest)
+[![python](https://img.shields.io/badge/python-3.10%E2%80%933.14-blue)](pyproject.toml)
+[![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)](pyproject.toml)
+[![license](https://img.shields.io/github/license/Wh1teHatUn1c0rn/SubSnipe)](LICENSE)
+
 Finds subdomains that can be taken over: DNS names still pointing at a cloud service, SaaS or DNS
-provider that the owner abandoned, which anyone could claim. One Python file, standard library only.
+provider that the owner abandoned, which anyone could claim. Python standard library only, no dependencies.
 
 Only assess domains you own or are authorized to test.
+
+![SubSnipe scanning offsecvukmarkovic.com: wildcard DNS filtered, 130 names checked, no takeovers](docs/demo.svg)
+
+## Install
+
+```bash
+pipx install git+https://github.com/Wh1teHatUn1c0rn/SubSnipe.git      # isolated, puts `subsnipe` on your PATH
+pip install git+https://github.com/Wh1teHatUn1c0rn/SubSnipe.git       # or into the current environment
+```
+
+Without installing: `git clone https://github.com/Wh1teHatUn1c0rn/SubSnipe.git`, then `python3 -m subsnipe` from inside the folder.
+Each [release](https://github.com/Wh1teHatUn1c0rn/SubSnipe/releases) also carries a wheel you can `pip install` directly.
 
 ## How it works
 
@@ -29,7 +47,7 @@ There are two sources. The curated list is tried first and wins where both cover
 
 - **`fingerprints.json` (curated, 27 services):** each entry is identified by its CNAME target.
 - **`fingerprints-community.json`:** converted from the [can-i-take-over-xyz](https://github.com/EdOverflow/can-i-take-over-xyz) project.
-  - **Refreshing:** `--update-fingerprints` downloads the latest version.
+  - **Refreshing:** `--update-fingerprints` downloads the latest version into your user data folder (`%LOCALAPPDATA%\subsnipe` on Windows, `~/Library/Application Support/subsnipe` on macOS, `~/.local/share/subsnipe` on Linux). From then on it is used instead of the copy shipped with the package, and it survives upgrades.
   - **Left out:** entries the project marks "Not vulnerable", and patterns that are not usable.
   - **Entries with no CNAME pattern:** these only match when the subdomain's CNAME contains the service's name, for example `intercom` for Intercom. A familiar-looking error page on an unrelated host never counts.
 
@@ -43,16 +61,16 @@ Providers change their behaviour, so confirm every finding before reporting it, 
 
 ```bash
 # passive discovery only
-python3 subsnipe.py example.com
+subsnipe example.com
 
 # add the bundled wordlist and save everything as JSON
-python3 subsnipe.py example.com --brute -o example.json
+subsnipe example.com --brute -o example.json
 
 # refresh the community fingerprints, then scan
-python3 subsnipe.py example.com --update-fingerprints
+subsnipe example.com --update-fingerprints
 
 # your own list of names, DNS checks only, Google's resolver
-python3 subsnipe.py example.com --sources none -i subdomains.txt --no-http --resolver google
+subsnipe example.com --sources none -i subdomains.txt --no-http --resolver google
 ```
 
 - **Other options:** `--no-community` uses only the curated fingerprints, and `--no-ns` skips the delegation check.

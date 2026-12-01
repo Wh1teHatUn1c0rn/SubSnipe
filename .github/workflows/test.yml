@@ -18,3 +18,27 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+
+  package:
+    # build the wheel and prove it works outside the repo: command on PATH, data files found
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install build
+      - run: python -m build
+      - name: Install the wheel in a clean virtual environment
+        shell: bash
+        run: |
+          python -m venv /tmp/clean
+          if [ -f /tmp/clean/Scripts/python.exe ]; then PY=/tmp/clean/Scripts/python.exe; BIN=/tmp/clean/Scripts; else PY=/tmp/clean/bin/python; BIN=/tmp/clean/bin; fi
+          "$PY" -m pip install dist/*.whl
+          cd /tmp
+          "$BIN/subsnipe" --version
+          "$PY" -c "import subsnipe; n = len(subsnipe.load_fingerprints()); w = sum(1 for _ in open(subsnipe.DEFAULT_WORDLIST)); print(n, 'fingerprints,', w, 'words'); assert n >= 70 and w >= 100"

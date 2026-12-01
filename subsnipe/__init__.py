@@ -37,7 +37,26 @@ __version__ = "1.1.0"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINGERPRINTS = os.path.join(HERE, "fingerprints.json")
-COMMUNITY_FINGERPRINTS = os.path.join(HERE, "fingerprints-community.json")
+BUNDLED_COMMUNITY = os.path.join(HERE, "fingerprints-community.json")
+
+
+def user_data_dir():
+    """Where --update-fingerprints saves, so updates survive upgrades and need no write access to the install."""
+    if os.name == "nt":
+        base = os.environ.get("LOCALAPPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Local")
+    elif sys.platform == "darwin":
+        base = os.path.join(os.path.expanduser("~"), "Library", "Application Support")
+    else:
+        base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
+    return os.path.join(base, "subsnipe")
+
+
+UPDATED_COMMUNITY = os.path.join(user_data_dir(), "fingerprints-community.json")
+
+
+def community_path():
+    """A downloaded update wins over the copy shipped with the package."""
+    return UPDATED_COMMUNITY if os.path.exists(UPDATED_COMMUNITY) else BUNDLED_COMMUNITY
 COMMUNITY_URL = "https://raw.githubusercontent.com/EdOverflow/can-i-take-over-xyz/master/fingerprints.json"
 DEFAULT_WORDLIST = os.path.join(HERE, "wordlists", "subdomains-top.txt")
 RESOLVERS = {
@@ -457,8 +476,11 @@ def prepare(entry, source):
     return fp
 
 
-def load_fingerprints(path=FINGERPRINTS, community=COMMUNITY_FINGERPRINTS):
-    """Curated fingerprints first (they win on overlap), then the community list if present."""
+def load_fingerprints(path=FINGERPRINTS, community="auto"):
+    """Curated fingerprints first (they win on overlap), then the community list if present.
+    community: a file, None for curated only, or 'auto' for the update if any, else the bundled copy."""
+    if community == "auto":
+        community = community_path()
     with open(path, encoding="utf-8") as fh:
         fps = [prepare(e, "subsnipe") for e in json.load(fh)]
     if community and os.path.exists(community):
@@ -467,12 +489,15 @@ def load_fingerprints(path=FINGERPRINTS, community=COMMUNITY_FINGERPRINTS):
     return fps
 
 
-def update_community(path=COMMUNITY_FINGERPRINTS, fetcher=fetch):
+def update_community(path=None, fetcher=fetch):
+    """Download and convert the community list; returns (entries upstream, kept, skipped counts)."""
+    path = path or UPDATED_COMMUNITY
     entries = json.loads(fetcher(COMMUNITY_URL, timeout=30))
     kept, skipped = convert_community(entries)
     doc = {"source": "https://github.com/EdOverflow/can-i-take-over-xyz",
            "license": "CC BY 4.0, (c) EdOverflow and the can-i-take-over-xyz contributors",
            "fetched": datetime.date.today().isoformat(), "fingerprints": kept}
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=1, ensure_ascii=False)
     return len(entries), kept, skipped
@@ -601,7 +626,7 @@ def main(argv=None):
             print(f"[!] Could not update fingerprints: {e}")
             return 2
         reasons = ", ".join(f"{n} {why}" for why, n in skipped.most_common())
-        print(f"[*] can-i-take-over-xyz: {total} entries, {len(kept)} kept ({reasons} left out). Saved to {COMMUNITY_FINGERPRINTS}")
+        print(f"[*] can-i-take-over-xyz: {total} entries, {len(kept)} kept ({reasons} left out). Saved to {UPDATED_COMMUNITY}")
         if not args.domain:
             return 0
     if not args.domain:
@@ -631,7 +656,7 @@ def main(argv=None):
         with open(args.input, encoding="utf-8") as fh:
             names |= clean_names(fh.read().split(), domain)
 
-    fingerprints = load_fingerprints(community=None if args.no_community else COMMUNITY_FINGERPRINTS)
+    fingerprints = load_fingerprints(community=None if args.no_community else "auto")
     print(f"[*] {len(fingerprints)} fingerprints loaded")
     resolver = Resolver(args.resolver)
     wildcard = None

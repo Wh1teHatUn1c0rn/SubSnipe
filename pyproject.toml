@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subsnipe"
+dynamic = ["version"]
+description = "Subdomain takeover hunter: certificate transparency discovery, DNS-over-HTTPS resolution, wildcard filtering, dangling NS delegations and 76 service fingerprints."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Vuk Markovic" }]
+keywords = ["subdomain-takeover", "bug-bounty", "recon", "osint", "dns", "security"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: Internet :: Name Service (DNS)",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Wh1teHatUn1c0rn/SubSnipe"
+Issues = "https://github.com/Wh1teHatUn1c0rn/SubSnipe/issues"
+
+[project.scripts]
+subsnipe = "subsnipe:main"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools]
+packages = ["subsnipe", "subsnipe.wordlists"]
+
+[tool.setuptools.package-data]
+subsnipe = ["*.json"]
+"subsnipe.wordlists" = ["*.txt"]
+
+[tool.setuptools.dynamic]
+version = { attr = "subsnipe.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

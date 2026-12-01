@@ -121,12 +121,22 @@ def test_name_gated_fingerprint(community):
 
 
 def test_bundled_community_file():
-    with open(subsnipe.COMMUNITY_FINGERPRINTS, encoding="utf-8") as fh:
+    with open(subsnipe.BUNDLED_COMMUNITY, encoding="utf-8") as fh:
         doc = json.load(fh)
     assert "CC BY 4.0" in doc["license"] and len(doc["fingerprints"]) >= 40
     fps = subsnipe.load_fingerprints()
     assert len(fps) > len(subsnipe.load_fingerprints(community=None))
     assert fps[0]["source"] == "subsnipe"                  # curated entries are tried first
+
+
+def test_downloaded_update_takes_priority(tmp_path, monkeypatch):
+    update = tmp_path / "fingerprints-community.json"
+    monkeypatch.setattr(subsnipe, "UPDATED_COMMUNITY", str(update))
+    assert subsnipe.community_path() == subsnipe.BUNDLED_COMMUNITY
+    subsnipe.update_community(fetcher=lambda url, **kw: json.dumps(SAMPLE))
+    assert subsnipe.community_path() == str(update)
+    services = {f["service"] for f in subsnipe.load_fingerprints()}
+    assert "SmartJobBoard" in services and "Airee.ru" not in services     # only the update's entries
 
 
 def test_update_command_writes_file(tmp_path):
