@@ -33,7 +33,7 @@ import urllib.request
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINGERPRINTS = os.path.join(HERE, "fingerprints.json")
