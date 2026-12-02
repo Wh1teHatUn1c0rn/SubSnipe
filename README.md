@@ -27,7 +27,7 @@ Each [release](https://github.com/Wh1teHatUn1c0rn/SubSnipe/releases) also carrie
 
 1. **Discover:** subdomains are read passively from certificate transparency logs (crt.sh and Cert Spotter). Add `--brute` to also guess about 130 common names, or `-w` for your own wordlist. Names behind a wildcard certificate never show up in CT logs, and SubSnipe tells you when that is the case.
 2. **Resolve:** every name is resolved over DNS-over-HTTPS (Cloudflare or Google), keeping the full CNAME chain. It notices when a CNAME points at a name that no longer exists (NXDOMAIN).
-3. **Filter wildcards:** it samples random names to detect wildcard DNS, including load balancers that rotate their addresses. Guesses that only reach the catch-all page are dropped.
+3. **Filter wildcards:** it samples random names to detect wildcard DNS. Guesses that serve the catch-all page are dropped, even from addresses the samples never saw, because load balancers rotate through more addresses than a few samples reveal. A guess with a CNAME of its own is always kept: it is a real record, and a dangling one is a takeover. Names from certificate logs are never filtered.
 4. **Probe:** it fetches HTTPS (falling back to HTTP), records the status, title and server, and keeps the page for fingerprinting.
 5. **Match:** CNAME targets, addresses and error pages are compared with 76 fingerprints, each marked `vulnerable` or `edge case`. Any other CNAME that dangles is reported as `dangling CNAME` for you to check by hand.
 6. **Check delegations:** names that fail to resolve (SERVFAIL) get one more test. SubSnipe asks the parent zone's nameservers directly, over UDP port 53, whether the name is delegated. It then asks each delegated nameserver whether it still serves the zone.
@@ -109,8 +109,8 @@ pip install pytest
 pytest
 ```
 
-The 44 tests run offline:
-- **DNS and wildcards:** a fake DNS-over-HTTPS world covers CNAME chains, NXDOMAIN detection, CT parsing, and wildcard filtering with rotating addresses.
+The 48 tests run offline:
+- **DNS and wildcards:** a fake DNS-over-HTTPS world covers CNAME chains, NXDOMAIN detection and CT parsing. Wildcard filtering is tested with rotating addresses, a pool bigger than the samples see, and an explicit CNAME that lands on the wildcard's own servers.
 - **Fingerprints:** the S3, Azure, GitHub Pages and community fingerprints are checked, including regexes, status-code-only entries, address-gated entries and entries tied to a service name. So are whole-label matching and the conversion of the community list.
 - **Delegations:** a fake authoritative DNS server plays dangling, working and expired-nameserver delegations, and a delegation that cannot be reached.
 

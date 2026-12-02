@@ -343,6 +343,22 @@ def wildcard_signature(resolver, domain, probe=None, samples=3):
     return {"targets": targets, "page": page_signature(page)}
 
 
+def is_wildcard_answer(record, page, wildcard):
+    """True when a guessed name is only the wildcard answering, not a host of its own.
+
+    - A CNAME of its own (a first hop the wildcard never returned) is an explicit record: never
+      the wildcard, even on the wildcard's servers, because a dangling one is a takeover.
+    - Otherwise, when the wildcard serves a catch-all page, the page decides, whichever server
+      answered: load balancers rotate through more addresses than a few probes see, so a new
+      address alone proves nothing. A name that gave no page at all is kept.
+    - With HTTP off there is no page, so only the wildcard's own servers count."""
+    if record["cnames"] and record["cnames"][0] not in wildcard["targets"]:
+        return False
+    if wildcard["page"]:
+        return same_page(wildcard["page"], page)
+    return bool((set(record["addresses"]) | set(record["cnames"])) & wildcard["targets"])
+
+
 # ---------------------------------------------------------------- HTTP probe
 
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
@@ -562,10 +578,8 @@ def scan(names, resolver, fingerprints, threads=20, probe_http=True, http=http_p
         if name in guessed and not (record["addresses"] or record["cnames"] or record["dangling"] or broken):
             return None                     # a guess that does not exist
         page = http(name) if probe_http and (record["addresses"] or record["cnames"]) else None
-        if name in guessed and wildcard and (set(record["addresses"]) | set(record["cnames"])) & wildcard["targets"]:
-            # same servers as the wildcard: only a real host if it serves something else
-            if not wildcard["page"] or same_page(wildcard["page"], page):
-                return None
+        if name in guessed and wildcard and is_wildcard_answer(record, page, wildcard):
+            return None
         record["http"] = {k: v for k, v in page.items() if k != "body"} if page else None
         record["finding"] = assess(record, page, fingerprints)
         if broken and check_ns and not record["finding"]:

@@ -132,6 +132,8 @@ def rotating_wildcard_fetch(url, headers=None, timeout=10):
 def catch_all_http(name):
     if name == "app.wild.test":   # a real app on the same load balancer
         return {"status": 200, "title": "Real app", "body": "<title>Real app</title>", "url": "", "server": ""}
+    if name == "real.wild.test":  # a real site on its own server
+        return {"status": 200, "title": "Real site", "body": "<title>Real site</title>", "url": "", "server": ""}
     return {"status": 404, "title": "", "url": "", "server": "",
             "body": f"The deployment could not be found. DEPLOYMENT_NOT_FOUND fra1::{abs(hash(name)) % 10**8:x}-{len(name)}"}
 
@@ -151,6 +153,75 @@ def test_wildcard_with_rotating_ips_keeps_real_hosts_by_page():
     names = {"junk1.wild.test", "staging.wild.test", "app.wild.test", "real.wild.test"}
     recs = subsnipe.scan(names, resolver, FPS, threads=2, http=catch_all_http, guessed=names, wildcard=signature)
     assert [r["name"] for r in recs] == ["app.wild.test", "real.wild.test"]
+
+
+def big_pool_fetch(url, headers=None, timeout=10):
+    """Wildcard DNS on a pool bigger than the probes can see: the random probe names always get
+    203.0.113.1, other guessed names get servers the probes never saw. old.pool.test is an
+    explicit record with its own CNAME to Heroku, landing on the same pool."""
+    name = url.split("name=")[1].split("&")[0]
+    if url.split("type=")[1] != "A":
+        return json.dumps({"Status": 0, "Answer": []})
+    if name.startswith("subsnipe-"):
+        answer = [{"type": 1, "data": "203.0.113.1"}]
+    elif name == "real.pool.test":
+        answer = [{"type": 1, "data": "198.51.100.7"}]
+    elif name == "old.pool.test":
+        answer = [{"type": 5, "data": "old-app.herokuapp.com."}, {"type": 1, "data": "203.0.113.1"}]
+    else:
+        answer = [{"type": 1, "data": f"203.0.113.{10 + sum(map(ord, name)) % 200}"}]
+    return json.dumps({"Status": 0, "Answer": answer})
+
+
+def heroku_catch_all_http(name):
+    if name == "real.pool.test":
+        return {"status": 200, "title": "Real site", "body": "<title>Real site</title>", "url": "", "server": ""}
+    return {"status": 404, "title": "Heroku | No such app", "url": "", "server": "",
+            "body": "<title>Heroku | No such app</title> There is no app configured at that hostname. "
+                    "herokucdn.com/error-pages/no-such-app.html"}
+
+
+def test_wildcard_catch_all_on_an_unseen_server_is_dropped():
+    # Guessed names on servers the wildcard probes never saw, serving the wildcard's own catch-all
+    # page, are the wildcard: they must not be reported as hosts.
+    resolver = subsnipe.Resolver(fetcher=big_pool_fetch)
+    signature = subsnipe.wildcard_signature(resolver, "pool.test", probe=heroku_catch_all_http)
+    assert signature["targets"] == {"203.0.113.1"}
+    names = {"junk1.pool.test", "junk2.pool.test", "staging.pool.test", "real.pool.test"}
+    recs = subsnipe.scan(names, resolver, FPS, threads=2, http=heroku_catch_all_http, guessed=names,
+                         wildcard=signature, check_ns=False)
+    assert [r["name"] for r in recs] == ["real.pool.test"]
+
+
+def test_guessed_name_with_its_own_cname_is_kept_under_a_wildcard():
+    # An explicit CNAME is a real record, not the wildcard, even when it lands on the wildcard's
+    # servers and serves the same page: a dangling one is exactly what SubSnipe is looking for.
+    resolver = subsnipe.Resolver(fetcher=big_pool_fetch)
+    signature = subsnipe.wildcard_signature(resolver, "pool.test", probe=heroku_catch_all_http)
+    names = {"old.pool.test", "junk.pool.test"}
+    recs = subsnipe.scan(names, resolver, FPS, threads=2, http=heroku_catch_all_http, guessed=names,
+                         wildcard=signature, check_ns=False)
+    assert [r["name"] for r in recs] == ["old.pool.test"]
+    assert recs[0]["cnames"][0] == "old-app.herokuapp.com"
+    assert recs[0]["finding"] and recs[0]["finding"]["service"] == "Heroku"
+
+
+def test_wildcard_answer_rules():
+    catch_all = heroku_catch_all_http("x.pool.test")
+    wc = {"targets": {"203.0.113.1", "lb.example.net"}, "page": subsnipe.page_signature(catch_all)}
+
+    def rec(addresses=(), cnames=()):
+        return {"addresses": list(addresses), "cnames": list(cnames)}
+
+    is_wc = subsnipe.is_wildcard_answer
+    assert is_wc(rec(["203.0.113.99"]), catch_all, wc)                                  # unseen server, catch-all page
+    assert is_wc(rec(["203.0.113.1"], ["lb.example.net"]), catch_all, wc)                # the wildcard's own CNAME
+    assert not is_wc(rec(["203.0.113.1"], ["own.provider.net", "lb.example.net"]), catch_all, wc)  # its own CNAME
+    assert not is_wc(rec(["203.0.113.1"]), heroku_catch_all_http("real.pool.test"), wc)  # serves something else
+    assert not is_wc(rec(["203.0.113.1"]), None, wc)                                     # no page: kept, not assumed
+    no_http = {"targets": wc["targets"], "page": None}
+    assert is_wc(rec(["203.0.113.1"]), None, no_http)                                    # HTTP off: servers decide
+    assert not is_wc(rec(["198.51.100.7"]), None, no_http)
 
 
 def test_curated_fingerprint_file_is_well_formed():
