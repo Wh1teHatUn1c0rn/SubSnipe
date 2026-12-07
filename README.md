@@ -12,6 +12,12 @@ domains you own or are authorized to test.
 
 ![SubSnipe scanning offsecvukmarkovic.com: wildcard DNS filtered, 130 names checked, no takeovers](docs/demo.svg)
 
+## Architecture
+
+![SubSnipe architecture: discovery, resolution, NS delegation and fingerprint checks leading to a verdict per name](docs/architecture.drawio.svg)
+
+The SVG carries its draw.io source, so it opens for editing in [draw.io](https://app.diagrams.net).
+
 ## Install
 
 ```bash
